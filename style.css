@@ -1,0 +1,354 @@
+/* =========================
+   0) RESET + VARIABILI
+   ========================= */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-1: #f5f6f7;
+  --bg-2: #ecedef;
+
+  --surface: #ffffff;
+  --line: #dde0e3;
+
+  --text-1: #111315;
+  --text-2: #585d63;
+
+  --accent-1: #1a6aff;
+  --accent-2: #00c7ff;
+
+  --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.08);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-7: 6rem;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+
+  --max-width: 1120px;
+}
+
+html {
+  font-size: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  background: var(--bg-1);
+  color: var(--text-1);
+}
+
+/* Accessibilità base: focus visibile */
+:focus-visible {
+  outline: 3px solid rgba(26, 106, 255, 0.35);
+  outline-offset: 3px;
+}
+
+/* Tipografia base */
+h1, h2, h3, h4 { font-weight: 700; color: var(--text-1); }
+p, small, li, a { font-weight: 400; color: var(--text-2); }
+
+h1 { font-size: 2.4rem; }
+h2 { font-size: 1.9rem; }
+h3 { font-size: 1.4rem; }
+h4 { font-size: 1.1rem; }
+small { font-size: 0.85rem; }
+
+@media (min-width: 768px) {
+  h1 { font-size: 3rem; }
+  h2 { font-size: 2.2rem; }
+  h3 { font-size: 1.6rem; }
+}
+
+/* Link */
+a { text-decoration: none; color: var(--accent-1); }
+a:hover { text-decoration: underline; }
+
+/* Immagini sempre responsive */
+img { max-width: 100%; height: auto; display: block; }
+
+/* =========================
+   1) BOTTONI
+   ========================= */
+button {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, transform 0.1s ease, border-color 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--accent-1);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--accent-2);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--accent-1);
+  border-color: var(--accent-1);
+}
+.btn-secondary:hover {
+  background: rgba(26, 106, 255, 0.06);
+  transform: translateY(-1px);
+}
+
+/* =========================
+   2) LAYOUT WRAPPERS
+   (senza cambiare HTML)
+   ========================= */
+.site-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-inline: var(--space-3);
+}
+
+/* Spazi verticali sezioni */
+.hero { padding-block: var(--space-6); }
+.services,
+.pricing { padding-block: var(--space-6); }
+
+/* =========================
+   3) NAVBAR
+   Mobile: logo + burger, menu hidden
+   Desktop: menu visible, burger hidden
+   ========================= */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-3);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+.menu {
+  display: none;
+  list-style: none;
+  gap: var(--space-3);
+}
+
+.burger {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+}
+
+/* =========================
+   4) HERO
+   Mobile: colonna, immagine sopra
+   Desktop: riga, testo a sinistra
+   ========================= */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.hero-image {
+  order: -1; /* immagine sopra su mobile */
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden; /* per rispettare border-radius */
+}
+
+.hero-text {
+  text-align: center;
+}
+
+.hero-actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap; /* se lo spazio non basta va a capo */
+  margin-top: var(--space-3);
+  justify-content: center;
+}
+
+/* =========================
+   5) SERVICES (cards)
+   1 colonna -> 2 -> 3
+   ========================= */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.card {
+  flex: 1 0 100%;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  padding: var(--space-4);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+
+  text-align: center;
+}
+
+.card button {
+  margin-top: auto;  /* spinge il bottone in basso */
+  width: 100%;
+  max-width: 260px;
+  align-self: center;
+}
+
+/* Breakpoint cards */
+@media (min-width: 600px) {
+  .card { flex: 1 0 calc(50% - var(--space-3)); }
+}
+@media (min-width: 900px) {
+  .card { flex: 1 0 calc(33.333% - var(--space-3)); }
+}
+
+/* =========================
+   6) PRICING (3 card)
+   Featured leggermente “più importante”
+   ========================= */
+.pricing-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.price-card {
+  flex: 1 0 100%;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  padding: var(--space-4);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+
+  text-align: center;
+}
+
+.price {
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+.features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.price-card button {
+  margin-top: auto;
+  width: 100%;
+  max-width: 260px;
+  align-self: center;
+}
+
+.price-card.featured {
+  border: 1px solid var(--line);
+  transform: translateY(-6px);
+}
+
+/* Pricing: tablet 2 colonne (opzionale) */
+@media (min-width: 600px) {
+  .price-card { flex: 1 0 calc(50% - var(--space-3)); }
+}
+
+/* Pricing: desktop 3 colonne */
+@media (min-width: 900px) {
+  .price-card { flex: 1 0 calc(33.333% - var(--space-3)); }
+  .price-card.featured { flex: 1.2 0 calc(33.333% - var(--space-3)); }
+}
+
+/* =========================
+   7) FOOTER
+   Mobile: colonna
+   Desktop: 3 colonne
+   ========================= */
+.footer {
+  padding-block: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.foot-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* =========================
+   8) DESKTOP LAYOUT SWITCH
+   ========================= */
+@media (min-width: 768px) {
+  /* Navbar */
+  .menu { display: flex; }
+  .burger { display: none; }
+
+  /* Hero: riga + allineamento "business" */
+  .hero {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-6);
+  }
+  .hero-image { order: 1; }
+  .hero-text { text-align: left; }
+  .hero-actions { justify-content: flex-start; }
+
+  /* Sezioni titoli a sinistra */
+  .services h2,
+  .pricing h2 { text-align: left; }
+
+  /* Card/pricing: testo a sinistra su desktop (più pro) */
+  .card,
+  .price-card { text-align: left; }
+
+  /* Footer in riga */
+  .footer {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .foot-col { flex: 1; }
+}

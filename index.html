@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flexbox-landing</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="site-container">
+      <!-- NAVBAR -->
+      <header class="navbar">
+        <a class="logo" href="#">Brand</a>
+
+        <nav class="nav" aria-label="Navigazione principale">
+          <ul class="menu">
+            <li><a href="#services">Servizi</a></li>
+            <li><a href="#pricing">Prezzi</a></li>
+            <li><a href="#contact">Contatti</a></li>
+          </ul>
+        </nav>
+
+        <button class="burger" aria-label="Apri menu" aria-expanded="false">☰</button>
+      </header>
+
+      <main>
+        <!-- HERO -->
+        <section class="hero">
+          <div class="hero-text">
+            <h1>Costruisci layout puliti con Flexbox</h1>
+            <p>
+              Una landing completa, responsive, senza usare Grid. Solo Flexbox e
+              buone pratiche.
+            </p>
+            <div class="hero-actions">
+              <button class="btn-primary">Inizia ora</button>
+              <button class="btn-secondary">Scopri di più</button>
+            </div>
+          </div>
+
+          <div class="hero-image">
+            <img src="https://picsum.photos/720/450" alt="Preview UI" />
+          </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="services" id="services">
+          <h2>I nostri servizi</h2>
+
+          <div class="cards">
+            <article class="card">
+              <h3>Design</h3>
+              <p>Gerarchie, spacing, UI pulite.</p>
+              <button class="btn-secondary">Dettagli</button>
+            </article>
+
+            <article class="card">
+              <h3>Sviluppo</h3>
+              <p>Componenti e layout responsive.</p>
+              <button class="btn-secondary">Dettagli</button>
+            </article>
+
+            <article class="card">
+              <h3>Performance</h3>
+              <p>CSS semplice e mantenibile.</p>
+              <button class="btn-secondary">Dettagli</button>
+            </article>
+
+            <article class="card">
+              <h3>SEO</h3>
+              <p>Struttura semantica e accessibile.</p>
+              <button class="btn-secondary">Dettagli</button>
+            </article>
+
+            <article class="card">
+              <h3>Support</h3>
+              <p>Iterazioni veloci e debug.</p>
+              <button class="btn-secondary">Dettagli</button>
+            </article>
+
+            <article class="card">
+              <h3>Deploy</h3>
+              <p>Release e checklist di produzione.</p>
+              <button class="btn-secondary">Dettagli</button>
+            </article>
+          </div>
+        </section>
+
+        <!-- PRICING -->
+        <section class="pricing" id="pricing">
+          <h2>Prezzi</h2>
+
+          <div class="pricing-grid">
+            <article class="price-card">
+              <h3>Base</h3>
+              <p class="price">€19/mese</p>
+              <ul class="features">
+                <li>1 progetto</li>
+                <li>Email support</li>
+                <li>Template base</li>
+              </ul>
+              <button class="btn-secondary">Scegli Base</button>
+            </article>
+
+            <article class="price-card featured">
+              <h3>Pro</h3>
+              <p class="price">€39/mese</p>
+              <ul class="features">
+                <li>Progetti illimitati</li>
+                <li>Support prioritario</li>
+                <li>Template premium</li>
+                <li>Audit layout</li>
+              </ul>
+              <button class="btn-primary">Scegli Pro</button>
+            </article>
+
+            <article class="price-card">
+              <h3>Team</h3>
+              <p class="price">€89/mese</p>
+              <ul class="features">
+                <li>Fino a 10 membri</li>
+                <li>Support dedicato</li>
+                <li>Onboarding</li>
+              </ul>
+              <button class="btn-secondary">Scegli Team</button>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="footer" id="contact">
+        <div class="foot-col">
+          <h4>Brand</h4>
+          <p>Layout moderni con Flexbox.</p>
+        </div>
+
+        <div class="foot-col">
+          <h4>Link</h4>
+          <ul class="foot-links">
+            <li><a href="#services">Servizi</a></li>
+            <li><a href="#pricing">Prezzi</a></li>
+            <li><a href="#contact">Contatti</a></li>
+          </ul>
+        </div>
+
+        <div class="foot-col">
+          <h4>Contatti</h4>
+          <p>email@brand.com</p>
+          <p>+39 000 000 000</p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
